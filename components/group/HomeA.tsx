@@ -47,6 +47,17 @@ export default function HomeA() {
     return () => io.disconnect();
   }, []);
 
+  // Arriving from another page via /#companies: the browser's own jump is lost while the page loads, so scroll once ready.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id || !document.getElementById(id)) return;
+    const t = window.setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: "instant", block: "start" });
+      if (id === "companies") setCurrent("Our companies");
+    }, 50);
+    return () => window.clearTimeout(t);
+  }, []);
+
   const go = (d: number) => setSlide((s) => (s + d + SLIDES.length) % SLIDES.length);
   const openCompany = (id: string) => {
     if (companies.some((c) => c.id === id)) setSelected(id);
@@ -55,7 +66,7 @@ export default function HomeA() {
 
   return (
     <div className="home-a">
-      <SiteHeader current={current} />
+      <SiteHeader current={current} onePage />
 
       <section
         id="home"

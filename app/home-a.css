@@ -1,6 +1,5 @@
 /* Fossil Group one-page site, Option A. Screen 1: hero slider. Screen 2: the four companies. Scoped to .home-a. */
 .home-a {
-  --ha-header: 90px;
   background: #ffffff;
   color: #141418;
   font-family: Inter, Arial, sans-serif;
@@ -8,13 +7,6 @@
 .home-a a { color: inherit; text-decoration: none; }
 .home-a button { font: inherit; cursor: pointer; }
 
-/* Sticky header over both screens */
-.home-a .ha-header {
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  border-bottom: 1px solid #ececf0;
-}
 /* The global stylesheet adds 28px scroll padding; this page offsets by the sticky header instead. */
 html:has(.home-a) { scroll-padding-top: 0; }
 .home-a section { scroll-margin-top: var(--ha-header); }
@@ -150,7 +142,6 @@ html:has(.home-a) { scroll-padding-top: 0; }
 .ha-companies .gpg-foot a:hover { color: #141418; }
 
 @media (max-width: 700px) {
-  .home-a { --ha-header: 82px; }
   .ha-hero { padding: 40px 20px 24px; }
   .ha-controls { position: relative; right: auto; bottom: auto; padding: 0 20px 20px; }
   .ha-strip button { padding: 20px; border-right: 0; border-top: 1px solid #e2e3e7; }

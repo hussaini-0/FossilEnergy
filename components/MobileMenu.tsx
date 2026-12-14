@@ -13,12 +13,15 @@ export default function MobileMenu({
   variant,
   cta,
   groups,
+  showVersions = true,
 }: {
   links: [string, string][];
   variant?: Variant;
   cta?: Cta;
   /** Optional collapsible sections listed under the main links (used on detail pages). */
   groups?: Group[];
+  /** Show the Group / Version 1 / Version 2 / Back office switcher (off on the client-facing group site). */
+  showVersions?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -114,6 +117,7 @@ export default function MobileMenu({
                   <Mail size={15} /> {company.email}
                 </a>
               </div>
+              {showVersions && (
               <div className="mm-versions" role="group" aria-label="Choose version">
                 <a href="/">Group</a>
                 {variants.map((v) => (
@@ -123,6 +127,7 @@ export default function MobileMenu({
                 ))}
                 <a href="/admin">Back office</a>
               </div>
+              )}
             </div>
           </div>,
           document.body,
