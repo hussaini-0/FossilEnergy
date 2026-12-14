@@ -1,0 +1,107 @@
+/* Fossil Group home page, Option A (Premium). Scoped to .home-a. */
+.home-a {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  color: #141418;
+  font-family: Inter, Arial, sans-serif;
+}
+.home-a a { color: inherit; text-decoration: none; }
+
+.ha-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  padding: 22px 40px;
+  background: #ffffff;
+}
+.ha-logo img { display: block; width: 140px; height: auto; }
+.ha-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 500;
+}
+.ha-nav a:hover { color: #e11b22; }
+
+.ha-main {
+  position: relative;
+  flex: 1;
+  min-height: 640px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.ha-photo {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0 32px 150px;
+  background: #e9eaee;
+  border: 1px dashed #a9acb5;
+  color: #5f6270;
+  font-size: 15px;
+}
+.ha-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 20, 24, 0.55) 0%, rgba(20, 20, 24, 0) 55%);
+  pointer-events: none;
+}
+.ha-hero {
+  position: relative;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 64px 40px 48px;
+  color: #ffffff;
+}
+.ha-hero h1 {
+  margin: 0;
+  max-width: 1100px;
+  font-family: "Inter Tight", Inter, sans-serif;
+  font-size: clamp(48px, 7.2vw, 104px);
+  line-height: 0.98;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+}
+.ha-hero p {
+  margin: 24px 0 0;
+  max-width: 460px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.ha-strip {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  background: #ffffff;
+}
+.ha-strip a {
+  padding: 26px 40px;
+  border-right: 1px solid #e2e3e7;
+  border-top: 1px solid #e2e3e7;
+  transition: background-color 0.2s ease;
+}
+.ha-strip a:last-child { border-right: 0; }
+.ha-strip a:hover { background: #f6f6f8; }
+.ha-strip strong { display: block; font-size: 17px; font-weight: 500; }
+.ha-strip span { font-size: 14px; color: #5f6270; }
+
+@media (max-width: 700px) {
+  .ha-header { padding: 18px 20px; }
+  .ha-nav { margin-left: 0; gap: 8px 18px; font-size: 13px; }
+  .ha-hero { padding: 40px 20px 32px; }
+  .ha-photo { padding: 0 20px 24px; }
+  .ha-strip a { padding: 20px; }
+}

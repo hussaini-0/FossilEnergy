@@ -1,9 +1,7 @@
-/** Fossil Group design variants: "a" is served at /, the rest at /group/<id>. */
+/** Fossil Group section pages use design "a"; the group home page at / is HomeA. */
 export type Design = "a" | "d" | "e";
 export const DESIGNS: { id: Design; name: string }[] = [
-  { id: "a", name: "Night" },
-  { id: "d", name: "Mosaic" },
-  { id: "e", name: "Ignition" },
+  { id: "a", name: "Group" },
 ];
 export const designHref = (d: Design) => (d === "a" ? "/" : `/group/${d}`);
 
