@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import HomeA from "@/components/group/HomeA";
+import "./group.css";
+import "./group-pages.css";
 import "./site-a.css";
 import "./home-a.css";
 

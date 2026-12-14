@@ -1,17 +1,21 @@
-/** Fossil Group site header (Option A): logo and the group menu. Shared by the home page and the section pages. */
-export const SITE_NAV = [
-  { label: "About us", href: "/companies" },
-  { label: "Our companies", href: "/companies" },
-  { label: "Sustainability", href: "#" },
-  { label: "Investors", href: "#" },
-  { label: "News & media", href: "#" },
-  { label: "Careers", href: "#" },
-  { label: "Contact us", href: "#" },
-] as const;
+"use client";
+/** Fossil Group site header (Option A): logo and a menu whose buttons scroll to sections of the one-page site. */
+export type SiteNavItem = { label: string; target: string };
 
-export type SiteNavLabel = (typeof SITE_NAV)[number]["label"];
+export const SITE_NAV: SiteNavItem[] = [
+  { label: "Home", target: "home" },
+  { label: "Our companies", target: "companies" },
+];
 
-export default function SiteHeader({ current }: { current?: SiteNavLabel }) {
+export function scrollToSection(id: string) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  history.replaceState(null, "", id === "home" ? window.location.pathname : `#${id}`);
+}
+
+export default function SiteHeader({ current }: { current?: string }) {
   return (
     <>
       <link
@@ -20,12 +24,28 @@ export default function SiteHeader({ current }: { current?: SiteNavLabel }) {
         precedence="default"
       />
       <header className="ha-header">
-        <a href="/" className="ha-logo" aria-label="Fossil Group home">
+        <a
+          href="#home"
+          className="ha-logo"
+          aria-label="Fossil Group, back to top"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollToSection("home");
+          }}
+        >
           <img src="/images/fossil-logo.png" alt="Fossil" width={140} height={45} />
         </a>
         <nav className="ha-nav" aria-label="Main">
           {SITE_NAV.map((n) => (
-            <a key={n.label} href={n.href} aria-current={n.label === current ? "page" : undefined}>
+            <a
+              key={n.label}
+              href={`#${n.target}`}
+              aria-current={n.label === current ? "location" : undefined}
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection(n.target);
+              }}
+            >
               {n.label}
             </a>
           ))}

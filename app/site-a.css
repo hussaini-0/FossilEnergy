@@ -1,4 +1,4 @@
-/* Fossil Group site, Option A: shared header and the section pages' title band. */
+/* Fossil Group site, Option A: shared header and the companies screen's title band. */
 .ha-header {
   position: relative;
   z-index: 2;
@@ -23,9 +23,9 @@
 }
 .ha-nav a { padding: 4px 0; }
 .ha-nav a:hover { color: #e11b22; }
-.ha-nav a[aria-current="page"] { color: #e11b22; box-shadow: inset 0 -2px 0 #e11b22; }
+.ha-nav a[aria-current] { color: #e11b22; box-shadow: inset 0 -2px 0 #e11b22; }
 
-/* Section pages: light title band under the header */
+/* Companies screen: light title band */
 .gpg-top-a { background: #ffffff; border-bottom: 1px solid #e2e3e7; }
 .gpg .gpg-intro-a { padding: clamp(40px, 7vh, 80px) 0 clamp(36px, 6vh, 64px); }
 .gpg .gpg-intro-a .gpg-eyebrow-a {
@@ -36,7 +36,8 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
-.gpg .gpg-intro-a h1 {
+.gpg .gpg-intro-a h1,
+.gpg .gpg-intro-a h2 {
   max-width: 18ch;
   color: #141418;
   font-family: "Inter Tight", Inter, sans-serif;
