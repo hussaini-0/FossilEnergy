@@ -71,3 +71,34 @@
 @media (max-width: 700px) {
   .ha-header { padding: 18px 20px; }
 }
+
+/* Site footer: quick links with icons, link columns, contact details */
+.sf { background: #0b0b0d; color: #f4f4f6; font-family: "Inter", "Segoe UI", Arial, sans-serif; }
+.sf a { color: inherit; text-decoration: none; }
+.sf-wrap { max-width: 1240px; margin: 0 auto; padding: 72px 40px 32px; }
+.sf h2, .sf h3 { margin: 0; font-family: "Inter Tight", "Inter", sans-serif; font-weight: 300; letter-spacing: -.01em; }
+.sf ul { margin: 0; padding: 0; list-style: none; }
+.sf-quick h2 { font-size: clamp(30px, 3.4vw, 42px); }
+.sf-quick ul { display: flex; flex-wrap: wrap; gap: 8px 4px; margin-top: 30px; }
+.sf-quick a { display: grid; justify-items: center; gap: 12px; min-width: 128px; padding: 14px 12px; border-radius: 12px; font-size: 13px; font-weight: 600; text-align: center; transition: background .2s, color .2s; }
+.sf-quick a:hover, .sf-quick a:focus-visible { background: #ffffff12; color: #ff4a50; }
+.sf-quick svg { color: #fff; transition: color .2s, transform .2s; }
+.sf-quick a:hover svg { color: #ff4a50; transform: translateY(-2px); }
+.sf-cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 44px 32px; margin-top: 72px; }
+.sf-cols h3, .sf-contact h3 { font-size: 18px; margin-bottom: 20px; }
+.sf-cols li + li { margin-top: 11px; }
+.sf-cols a { color: #a4a6ae; font-size: 13.5px; line-height: 1.45; transition: color .2s; }
+.sf-cols a:hover, .sf-cols a:focus-visible { color: #fff; }
+.sf-contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px 32px; margin-top: 56px; padding-top: 44px; border-top: 1px solid #ffffff1f; }
+.sf-contact p { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 10px; color: #a4a6ae; font-size: 14px; line-height: 1.5; }
+.sf-contact svg { flex: none; margin-top: 3px; color: #e11b22; }
+.sf-contact a:hover { color: #fff; }
+.sf-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 48px; padding-top: 24px; border-top: 1px solid #ffffff1f; }
+.sf-logo img { display: block; width: 110px; height: auto; padding: 8px 12px; border-radius: 8px; background: #fff; box-sizing: content-box; }
+.sf-bottom small { color: #7d7f88; font-size: 12.5px; }
+@media (max-width: 700px) {
+  .sf-wrap { padding: 52px 20px 28px; }
+  .sf-quick ul { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .sf-quick a { min-width: 0; padding: 12px 4px; font-size: 12px; }
+  .sf-cols { grid-template-columns: 1fr 1fr; gap: 36px 20px; margin-top: 48px; }
+}

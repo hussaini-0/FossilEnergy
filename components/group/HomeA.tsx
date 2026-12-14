@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import SiteHeader, { scrollToSection } from "./SiteHeader";
 import CompaniesPanel from "./CompaniesPanel";
+import SiteFooter from "./SiteFooter";
 import ChatWidget from "@/components/ChatWidget";
 import { companies } from "@/data/groupContent";
 
@@ -147,19 +148,9 @@ export default function HomeA() {
             <CompaniesPanel selected={selected} onSelect={setSelected} />
           </div>
         </div>
-        <footer className="gpg-foot">
-          <div className="gp-wrap">
-            <img src="/images/fossil-logo.png" alt="Fossil" width={96} height={31} />
-            <nav aria-label="Footer">
-              <a href="#home" onClick={(e) => { e.preventDefault(); scrollToSection("home"); }}>
-                Back to top
-              </a>
-              <a href="/admin">Back office</a>
-            </nav>
-            <small>© {new Date().getFullYear()} Fossil Group</small>
-          </div>
-        </footer>
       </section>
+
+      <SiteFooter />
 
       <ChatWidget />
     </div>
