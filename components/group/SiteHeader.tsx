@@ -6,7 +6,7 @@ export const SITE_NAV = [
   { label: "Investors", href: "#" },
   { label: "News & media", href: "#" },
   { label: "Careers", href: "#" },
-  { label: "Contact us", href: "/contact" },
+  { label: "Contact us", href: "#" },
 ] as const;
 
 export type SiteNavLabel = (typeof SITE_NAV)[number]["label"];
