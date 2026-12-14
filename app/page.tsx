@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import HomeA from "@/components/group/HomeA";
+import "./site-a.css";
 import "./home-a.css";
 
 export const metadata: Metadata = {

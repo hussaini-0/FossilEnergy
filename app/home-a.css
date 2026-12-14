@@ -9,26 +9,6 @@
 }
 .home-a a { color: inherit; text-decoration: none; }
 
-.ha-header {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px 24px;
-  padding: 22px 40px;
-  background: #ffffff;
-}
-.ha-logo img { display: block; width: 140px; height: auto; }
-.ha-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
-  margin-left: auto;
-  font-size: 14px;
-  font-weight: 500;
-}
-.ha-nav a:hover { color: #e11b22; }
 
 .ha-main {
   position: relative;
@@ -99,8 +79,6 @@
 .ha-strip span { font-size: 14px; color: #5f6270; }
 
 @media (max-width: 700px) {
-  .ha-header { padding: 18px 20px; }
-  .ha-nav { margin-left: 0; gap: 8px 18px; font-size: 13px; }
   .ha-hero { padding: 40px 20px 32px; }
   .ha-photo { padding: 0 20px 24px; }
   .ha-strip a { padding: 20px; }

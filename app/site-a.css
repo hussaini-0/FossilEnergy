@@ -1,0 +1,59 @@
+/* Fossil Group site, Option A: shared header and the section pages' title band. */
+.ha-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  padding: 22px 40px;
+  background: #ffffff;
+  color: #141418;
+  font-family: Inter, Arial, sans-serif;
+}
+.ha-header a { color: inherit; text-decoration: none; }
+.ha-logo img { display: block; width: 140px; height: auto; }
+.ha-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 500;
+}
+.ha-nav a { padding: 4px 0; }
+.ha-nav a:hover { color: #e11b22; }
+.ha-nav a[aria-current="page"] { color: #e11b22; box-shadow: inset 0 -2px 0 #e11b22; }
+
+/* Section pages: light title band under the header */
+.gpg-top-a { background: #ffffff; border-bottom: 1px solid #e2e3e7; }
+.gpg .gpg-intro-a { padding: clamp(40px, 7vh, 80px) 0 clamp(36px, 6vh, 64px); }
+.gpg .gpg-intro-a .gpg-eyebrow-a {
+  margin: 0 0 16px;
+  color: #b3141a;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.gpg .gpg-intro-a h1 {
+  max-width: 18ch;
+  color: #141418;
+  font-family: "Inter Tight", Inter, sans-serif;
+  font-size: clamp(40px, 5.6vw, 80px);
+  line-height: 1;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+}
+.gpg .gpg-intro-a .gpg-sub-a {
+  max-width: 560px;
+  margin-top: 18px;
+  color: #5f6270;
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+  .ha-header { padding: 18px 20px; }
+  .ha-nav { margin-left: 0; gap: 8px 18px; font-size: 13px; }
+}

@@ -17,15 +17,13 @@ import {
   ShieldCheck,
   Warehouse,
 } from "lucide-react";
-import GroupHeader from "./GroupHeader";
+import SiteHeader, { type SiteNavLabel } from "./SiteHeader";
 import FuelAdvisor from "./FuelAdvisor";
-import { HeroWave, OgraBadge, fmtTime } from "./shared";
+import { OgraBadge, fmtTime } from "./shared";
 import StationMap, { type MapPoint } from "@/components/StationMap";
 import ChatWidget from "@/components/ChatWidget";
-import IgnitionFX, { IgnitionFonts } from "./ignition/IgnitionFX";
-import OilFlow from "./ignition/OilFlow";
 import { companies, group } from "@/data/groupContent";
-import { DESIGNS, SECTIONS, designHref, sectionHref, type Design, type Section } from "@/data/designs";
+import { SECTIONS, sectionHref, type Design, type Section } from "@/data/designs";
 import {
   REGIONS,
   TERMINAL_STATUS,
@@ -413,39 +411,24 @@ function ContactSection() {
   );
 }
 
-function PageDesigns({ design, section }: { design: Design; section: Section }) {
-  return (
-    <nav className="gp-designs" aria-label="Design variants">
-      <span>Design</span>
-      {DESIGNS.map((d) => (
-        <a key={d.id} href={sectionHref(d.id, section)} aria-current={d.id === design ? "page" : undefined} title={d.name}>
-          {d.name}
-        </a>
-      ))}
-      <i className="gp-designs-sep" aria-hidden="true" />
-      <a href="/3d" className="gp-designs-fe" title="Fossil Energy · Version 1">
-        <span className="gp-v-long">Version 1</span><span className="gp-v-short" aria-hidden="true">V1</span>
-      </a>
-      <a href="/2d" className="gp-designs-fe" title="Fossil Energy · Version 2">
-        <span className="gp-v-long">Version 2</span><span className="gp-v-short" aria-hidden="true">V2</span>
-      </a>
-    </nav>
-  );
-}
+/** Which header menu item to highlight on each section page. */
+const NAV_CURRENT: Partial<Record<Section, SiteNavLabel>> = {
+  companies: "Our companies",
+  contact: "Contact us",
+};
 
 export default function GroupPage({ design, section }: { design: Design; section: Section }) {
   const intro = INTRO[section];
   return (
     <div className={`gpg design-${design}`}>
-      <div className="gpg-top tone-dark">
-        {design === "e" ? <OilFlow /> : <HeroWave />}
-        <GroupHeader design={design} current={section} />
-        <div className="gp-wrap gpg-intro">
-          <p className="gp-eyebrow">{intro.eyebrow}</p>
+      <div className="gpg-top-a">
+        <SiteHeader current={NAV_CURRENT[section]} />
+        <div className="gp-wrap gpg-intro-a">
+          <p className="gpg-eyebrow-a">{intro.eyebrow}</p>
           <h1>
-            {intro.title[0]} <em>{intro.title[1]}</em>
+            {intro.title[0]} {intro.title[1]}
           </h1>
-          <p className="gpg-sub">{intro.sub}</p>
+          <p className="gpg-sub-a">{intro.sub}</p>
         </div>
       </div>
       <main id="main" className="gpg-main tone-light">
@@ -459,7 +442,7 @@ export default function GroupPage({ design, section }: { design: Design; section
       </main>
       <footer className="gpg-foot">
         <div className="gp-wrap">
-          <a href={designHref(design)} className="gp-logo">
+          <a href="/" className="gp-logo">
             <img src="/images/fossil-logo.png" alt="Fossil" width={96} height={31} />
             <span>GROUP</span>
           </a>
@@ -474,13 +457,6 @@ export default function GroupPage({ design, section }: { design: Design; section
           <small>© {new Date().getFullYear()} Fossil Group · Design demo</small>
         </div>
       </footer>
-      <PageDesigns design={design} section={section} />
-      {design === "e" && (
-        <>
-          <IgnitionFonts />
-          <IgnitionFX mode="page" />
-        </>
-      )}
       <ChatWidget />
     </div>
   );
