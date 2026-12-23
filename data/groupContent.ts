@@ -45,10 +45,7 @@ export const companies: GroupCompany[] = [
       "Fossil Energy (Private) Limited runs fuel retail and bulk oil storage, with operational terminals at Mehmoodkot and Gatti and a growing station network.",
     facts: ["Fuel retail network", "Mehmoodkot & Gatti terminals", "OGRA-licensed OMC"],
     url: "https://fossilpk.com",
-    internal: [
-      { label: "Explore Version 1", href: "/3d" },
-      { label: "Explore Version 2", href: "/2d" },
-    ],
+    internal: [{ label: "Explore Fossil Energy", href: "/3d" }],
   },
   {
     id: "clover",
@@ -65,11 +62,11 @@ export const companies: GroupCompany[] = [
     id: "cita",
     name: "CITA",
     short: "CI",
-    sector: "To be confirmed",
-    tagline: "Company details to be added.",
+    sector: "Coming soon",
+    tagline: "Details coming soon.",
     overview:
-      "Placeholder: the client will supply CITA's description, logo and website. This panel shows how it will appear alongside the other group companies.",
-    facts: ["Description pending", "Logo pending", "Website pending"],
+      "CITA is part of Fossil Group. More about the company will be published here soon.",
+    facts: [],
     url: null,
     pending: true,
   },

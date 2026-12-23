@@ -2,7 +2,6 @@ import {
   Briefcase,
   Fuel,
   Gavel,
-  IdCard,
   Mail,
   MapPin,
   Megaphone,
@@ -24,7 +23,6 @@ const QUICK_LINKS: { label: string; href: string; icon: LucideIcon }[] = [
   { label: "Investors", href: "/investors", icon: TrendingUp },
   { label: "Careers", href: "/careers", icon: Briefcase },
   { label: "Fossil Energy", href: "/3d", icon: Fuel },
-  { label: "Employee login", href: "/admin", icon: IdCard },
 ];
 
 type Col = { title: string; links: { label: string; href: string; external?: boolean }[] };
@@ -77,14 +75,6 @@ const COLUMNS: Col[] = [
       { label: "Become a dealer", href: "/business-partners" },
       { label: "Cartage contractors", href: "/business-partners" },
       { label: "Tenders", href: "/tenders" },
-    ],
-  },
-  {
-    title: "Investors",
-    links: [
-      { label: "Financials", href: "/investors" },
-      { label: "Investor relations", href: "/investors" },
-      { label: "Notices & announcements", href: "/investors" },
     ],
   },
   {

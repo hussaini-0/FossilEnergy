@@ -26,13 +26,15 @@ export default function CompaniesPanel({ selected, onSelect }: { selected: strin
           <h2>{c.name}</h2>
           <p className="gpg-lead">{c.tagline}</p>
           <p>{c.overview}</p>
-          <ul>
-            {c.facts.map((f) => (
-              <li key={f}>
-                <BadgeCheck size={16} /> {f}
-              </li>
-            ))}
-          </ul>
+          {c.facts.length > 0 && (
+            <ul>
+              {c.facts.map((f) => (
+                <li key={f}>
+                  <BadgeCheck size={16} /> {f}
+                </li>
+              ))}
+            </ul>
+          )}
           <div className="gp-actions">
             {c.internal?.map((l) => (
               <a key={l.href} className="gp-btn" href={l.href}>
@@ -44,7 +46,7 @@ export default function CompaniesPanel({ selected, onSelect }: { selected: strin
                 Visit website <ArrowUpRight size={16} />
               </a>
             ) : (
-              <span className="gp-btn ghost is-disabled">Website link to be added</span>
+              <span className="gp-btn ghost is-disabled">Website coming soon</span>
             )}
           </div>
         </div>
