@@ -20,7 +20,7 @@ export default function CompaniesPanel({ selected, onSelect }: { selected: strin
         ))}
       </div>
       <article className={`gpg-company ${c.pending ? "pending" : ""}`} role="tabpanel" aria-label={c.name}>
-        <div className="gpg-company-media">{c.image ? <img src={c.image} alt="" /> : <b>{c.short}</b>}</div>
+        <div className="gpg-company-media"><b>Image {companies.indexOf(c) + 1}</b></div>
         <div className="gpg-company-body">
           <p className="gp-eyebrow">{c.sector}</p>
           <h2>{c.name}</h2>

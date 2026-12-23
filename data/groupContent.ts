@@ -8,7 +8,6 @@ export type GroupCompany = {
   tagline: string;
   overview: string;
   facts: string[];
-  image?: string;
   /** Official website; null until the client confirms it. */
   url: string | null;
   /** Internal pages for companies hosted on this site. */
@@ -45,7 +44,6 @@ export const companies: GroupCompany[] = [
     overview:
       "Fossil Energy (Private) Limited runs fuel retail and bulk oil storage, with operational terminals at Mehmoodkot and Gatti and a growing station network.",
     facts: ["Fuel retail network", "Mehmoodkot & Gatti terminals", "OGRA-licensed OMC"],
-    image: "/source-media/6426128e1eeaca.jpg",
     url: "https://fossilpk.com",
     internal: [
       { label: "Explore Version 1", href: "/3d" },
@@ -61,7 +59,6 @@ export const companies: GroupCompany[] = [
     overview:
       "Clover Pakistan Limited is listed on the Pakistan Stock Exchange and was established in 1986. Fossil Energy holds a majority stake, and Clover's national branch network distributes lubricants, FMCG and office automation products.",
     facts: ["PSX-listed since 1986", "Five operating divisions", "National branch network"],
-    image: "/source-media/dcfdf023a55900.png",
     url: "https://www.cloverpk.com",
   },
   {
@@ -85,7 +82,6 @@ export const companies: GroupCompany[] = [
     overview:
       "Quick Gases supplies LPG for households and for commercial, industrial, agricultural and transport uses, with cylinder, storage, filling and refill services.",
     facts: ["Residential cylinders & refills", "Commercial & industrial supply", "Storage and filling"],
-    image: "/source-media/bdf492467f8bec.jpg",
     url: null,
   },
 ];
